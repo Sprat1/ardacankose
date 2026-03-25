@@ -1,5 +1,13 @@
-import React, { createContext, useState, useContext, useEffect } from 'react';
+import React, { createContext, useState, useContext } from 'react';
 import translations from '../translations/translations';
+
+const getInitialLanguage = () => {
+    const savedLang = localStorage.getItem('portfolio_lang');
+    if (savedLang === 'en' || savedLang === 'tr') {
+        return savedLang;
+    }
+    return 'en';
+};
 
 const LanguageContext = createContext();
 
@@ -12,15 +20,7 @@ export const useTranslation = () => {
 };
 
 export const LanguageProvider = ({ children }) => {
-    const [language, setLanguage] = useState('en');
-
-    useEffect(() => {
-        // Optional: Check local storage for saved language preference
-        const savedLang = localStorage.getItem('portfolio_lang');
-        if (savedLang && (savedLang === 'en' || savedLang === 'tr')) {
-            setLanguage(savedLang);
-        }
-    }, []);
+    const [language, setLanguage] = useState(getInitialLanguage);
 
     const toggleLanguage = () => {
         const newLang = language === 'en' ? 'tr' : 'en';
@@ -37,7 +37,7 @@ export const LanguageProvider = ({ children }) => {
                 value = value[k];
             } else {
                 console.warn(`Translation key not found: ${key}`);
-                return key; // Fallback to key if not found
+                return key;
             }
         }
         return value;
