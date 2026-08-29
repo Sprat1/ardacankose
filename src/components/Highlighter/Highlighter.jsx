@@ -11,20 +11,20 @@ const Highlighter = ({ children, color = 'var(--color-accent)', className = '', 
                     setTimeout(() => {
                         setIsVisible(true);
                     }, delay);
-                } else {
-                    // Uncomment next line if you want it to hide again when scrolling up
-                    // setIsVisible(false);
                 }
             },
             { threshold: 0.5 }
         );
 
-        if (ref.current) {
-            observer.observe(ref.current);
+        const node = ref.current;
+        if (node) {
+            observer.observe(node);
         }
 
         return () => {
-            if (ref.current) observer.unobserve(ref.current);
+            if (node) {
+                observer.unobserve(node);
+            }
         };
     }, [delay]);
 
